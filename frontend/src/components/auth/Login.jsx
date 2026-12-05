@@ -31,7 +31,6 @@ function Login({ onLogin, sessionExpired }) {
    */
   const handleLogin = async (e) => {
     e.preventDefault();
-
     if (!email.trim()) {
       showMessage("※メールアドレスを入力してください※", "error");
       return;

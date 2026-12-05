@@ -38,6 +38,10 @@ function EditCategoryModal({
       errorMessage("※カテゴリカラーを選択してください※");
       return;
     }
+    if (name.trim().length > 20) {
+      errorMessage("※カテゴリ名は20文字以内で入力してください※");
+      return;
+    }
     try {
       await updateCategory(category.id, {
         name: name.trim(),
@@ -76,6 +80,7 @@ function EditCategoryModal({
           <input
             type="text"
             value={name}
+            placeholder="20文字以内"
             onChange={(e) => setName(e.target.value)}
           />
         </label>

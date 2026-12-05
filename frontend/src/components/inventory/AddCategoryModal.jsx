@@ -33,6 +33,10 @@ function AddCategoryModal({ onClose, onCategoryCreated, onMessage }) {
       errorMessage("※カテゴリカラーを選択してください※");
       return;
     }
+    if (name.trim().length > 20) {
+      errorMessage("※カテゴリは20文字以内で入力してください※");
+      return;
+    }
     try {
       await createCategory({ name: name.trim(), colorCode: colorCode });
       await onCategoryCreated();
@@ -66,6 +70,7 @@ function AddCategoryModal({ onClose, onCategoryCreated, onMessage }) {
           <input
             type="text"
             value={name}
+            placeholder="20文字以内"
             onChange={(e) => setName(e.target.value)}
           />
         </label>

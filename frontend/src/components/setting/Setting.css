@@ -165,12 +165,14 @@
   color: #d93636;
   font-size: 13px;
   text-align: left;
+  font-weight: bold;
 }
 
 .success-message {
   margin: 0 0 15px;
   color: #289046;
   font-size: 14px;
+  font-weight: bold;
   font-weight: bold;
 }
 

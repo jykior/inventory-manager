@@ -41,6 +41,14 @@ function AddItemModal({
       showMessage("※現在の在庫数を入力してください※", "error");
       return;
     }
+    if (minStock === "") {
+      showMessage("※アラート数を入力してください※", "error");
+      return;
+    }
+    if (name.trim().length > 50) {
+      showMessage("※商品名は50文字以内で入力してください※", "error");
+      return;
+    }
     try {
       const item = {
         name: name.trim(),
@@ -90,6 +98,7 @@ function AddItemModal({
           <input
             type="text"
             value={name}
+            placeholder="50文字以内"
             onChange={(e) => setName(e.target.value)}
           />
         </label>
@@ -130,11 +139,11 @@ function AddItemModal({
             checked={alertEnabled}
             onChange={(e) => setAlertEnabled(e.target.checked)}
           />
-          アラートを設定する
+          ※メール通知設定（準備中）
         </label>
 
         <label>
-          アラート数 (下回ったら通知)
+          アラート数 (下回ったら通知)<span className="required"> *</span>
           <input
             type="number"
             min="0"

@@ -16,16 +16,16 @@ const UserRegisterModal = ({ onClose, onRegisterSuccess }) => {
    * ユーザーを登録した後にモーダルを閉じる。
    */
   const handleRegister = async () => {
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#]{6,32}$/;
     if (!nickname || !email || !password || !confirmPassword) {
       setMessage("※未入力の項目があります※");
       return;
     }
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailPattern.test(email)) {
       setMessage("※正しいメールアドレスを入力してください※");
       return;
     }
-    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#]{6,32}$/;
     if (!passwordPattern.test(password)) {
       setMessage("※パスワードは6~32字の英数字･記号で入力してください※");
       return;

@@ -30,11 +30,11 @@ function Setting({ user, onUserUpdated, onAccountDeleted }) {
   };
 
   const handleUpdateEmail = async () => {
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!email.trim()) {
       showMessage("※メールアドレスを入力してください※", "error");
       return;
     }
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailPattern.test(email)) {
       showMessage("※正しいメールアドレスを入力してください※", "error");
       return;
@@ -57,11 +57,11 @@ function Setting({ user, onUserUpdated, onAccountDeleted }) {
   };
 
   const handleUpdatePassword = async () => {
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#]{6,32}$/;
     if (!password || !confirmPassword) {
       showMessage("※未入力の項目があります※", "error");
       return;
     }
-    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#]{6,32}$/;
     if (!passwordPattern.test(password)) {
       showMessage(
         "※パスワードは6~32字の半角英数字･記号で入力してください※",
@@ -97,7 +97,7 @@ function Setting({ user, onUserUpdated, onAccountDeleted }) {
       return;
     }
     if (nickname.trim().length > 20) {
-      showMessage("※ニックネームは20字以内で入力してください※","error");
+      showMessage("※ニックネームは20字以内で入力してください※", "error");
       return;
     }
     try {
