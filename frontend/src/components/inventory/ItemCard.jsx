@@ -170,7 +170,7 @@ function ItemCard({
                   setIsEditItemModalOpen(true);
                 }}
               >
-                ✎
+                編集
               </button>
               <button
                 className="item-delete-button"
@@ -179,7 +179,7 @@ function ItemCard({
                   setIsDeleteItemModalOpen(true);
                 }}
               >
-                🗑
+                削除
               </button>
             </div>
           )}
