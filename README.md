@@ -180,17 +180,17 @@ Spring Securityを利用した認証・認可の仕組みを理解したいと�
 
 ### items
 
-| カラム           | 内容         |
-|---------------|------------|
-| id            | 主キー        |
-| name          | 商品名        |
-| category_id   | カテゴリID     |
-| current_stock | 現在の在庫数     |
-| alert_enabled | アラートON/OFF |
-| min_stock     | アラート基準値    |
-| sort_order    | 商品の並び順     |
-| is_demo       | デモデータかどうか  |
-| guest_id      | ゲストユーザーID  |
+| カラム           | 内容           |
+|---------------|--------------|
+| id            | 主キー          |
+| name          | 商品名          |
+| category_id   | カテゴリID       |
+| current_stock | 現在の在庫数       |
+| alert_enabled | メール通知 ON/OFF |
+| min_stock     | アラート基準値      |
+| sort_order    | 商品の並び順       |
+| is_demo       | デモデータかどうか    |
+| guest_id      | ゲストユーザーID    |
 
 </details>
 
@@ -535,20 +535,18 @@ export const getStockStatus = (item) => {
   const stock = item.currentStock;
   const alert = item.minStock;
 
-  //アラート基準値＋3個以上：正常
-  if (stock >= alert + 3) {
-    return { status: "正常",/* ... */ };
-  }
-  // アラート基準値＋1〜2個：少ない
-  if (stock > alert) {
-    return {status: "少ない",/* ... */};
-  }
-  //アラート基準値以下（アラート設定がONのとき）:注意  
-  if (item.alertEnabled === true) {
+  //アラート基準値以下：注意  
+  if (stock <= alert) {
     return {status: "注意",/* ... */};
   }
-  //アラート基準値以下（アラート設定がOFFのとき）:少ない  
-  return {status: "少ない",/* ... */};
+
+  //アラート基準値＋1～2個：少ない
+  if (stock < alert + 3) {
+    return {status: "少ない",/* ... */};
+  }
+
+  //アラート基準値＋３個以上：正常  
+  return {status: "正常",/* ... */};
 };
 
 ```
